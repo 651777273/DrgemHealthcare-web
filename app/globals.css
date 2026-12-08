@@ -2,25 +2,79 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #1a1a1a;
+  --drgem-navy: #2d376e;
+  --drgem-royal: #3c4d8f;
+  --drgem-teal: #00a0bc;
+  --drgem-teal-dark: #00869e;
+  --drgem-teal-light: #d9f1f5;
+  --drgem-teal-soft: #ebf7fa;
+  --drgem-cyan: #99d9e4;
+  --drgem-surface: #eff1f6;
+  --drgem-muted: #505050;
+  --drgem-subtle: #777777;
+  --drgem-periwinkle: #8a94bc;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-poppins), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --color-drgem-navy: #2d376e;
+  --color-drgem-royal: #3c4d8f;
+  --color-drgem-teal: #00a0bc;
+  --color-drgem-teal-dark: #00869e;
+  --color-drgem-teal-light: #d9f1f5;
+  --color-drgem-teal-soft: #ebf7fa;
+  --color-drgem-cyan: #99d9e4;
+  --color-drgem-surface: #eff1f6;
+  --color-drgem-muted: #505050;
+  --color-drgem-subtle: #777777;
+  --color-drgem-periwinkle: #8a94bc;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+@utility font-poppins {
+  font-family: var(--font-poppins), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-poppins), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+@keyframes kenburns-slow {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.06);
+  }
+}
+
+@keyframes fade-slide-down {
+  0% {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-kenburns {
+  animation: kenburns-slow 10s ease-out forwards;
+}
+
+.animate-fade-slide-down {
+  animation: fade-slide-down 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
