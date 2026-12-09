@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { ResilientImage } from "@/components/ui/ResilientImage";
 
 interface PageHeroBannerProps {
   title: string;
@@ -55,12 +55,13 @@ export function PageHeroBanner({
 
             <div className="lg:col-span-7 lg:-mt-28 xl:-mt-32">
               <div className="overflow-hidden rounded-[15px] bg-[#EBF7FA]/50 shadow-md">
-                <Image
+                <ResilientImage
                   src={imageSrc}
                   alt={imageAlt ?? title}
                   width={960}
                   height={560}
                   preload={true}
+                  fallbackLabel={title}
                   className="h-auto w-full object-cover"
                 />
               </div>

@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { CheckIcon, ChevronRightIcon } from "@/components/ui/Icons";
 import { ResilientImage } from "@/components/ui/ResilientImage";
@@ -663,7 +662,7 @@ function renderSection(
                     {grp.images.map((imgSrc, imgIdx) => (
                       <div key={imgSrc} className="space-y-2">
                         <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[12px] bg-[#0e1529]">
-                          <Image
+                          <ResilientImage
                             src={imgSrc}
                             alt={
                               grp.labels?.[imgIdx] ??
@@ -707,7 +706,7 @@ function renderSection(
                   </div>
                   <div className="lg:col-span-6">
                     <div className="relative aspect-[16/9] w-full overflow-hidden rounded-[14px] bg-[#161e42]">
-                      <Image
+                      <ResilientImage
                         src={spec.bannerImage}
                         alt={spec.title}
                         fill
@@ -726,7 +725,7 @@ function renderSection(
                     >
                       {card.image && (
                         <div className="relative aspect-[4/3] w-full bg-[#101628]">
-                          <Image
+                          <ResilientImage
                             src={card.image}
                             alt={card.title}
                             fill
@@ -827,12 +826,13 @@ export function ProductDetailView({ product }: ProductDetailViewProps) {
             <div className="lg:col-span-5">
               {product.logoImage ? (
                 <div className="mb-3">
-                  <Image
+                  <ResilientImage
                     src={product.logoImage}
                     alt={product.name}
                     width={240}
                     height={64}
                     preload={true}
+                    fallbackLabel={product.name}
                     className="h-[42px] md:h-[52px] w-auto object-contain"
                   />
                   <h1 className="sr-only">{product.name}</h1>
@@ -873,11 +873,12 @@ export function ProductDetailView({ product }: ProductDetailViewProps) {
 
             <div className="lg:col-span-7">
               <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[16px] bg-white shadow-2xl ring-1 ring-black/5">
-                <Image
+                <ResilientImage
                   src={product.heroImage}
                   alt={`${product.name} — ${product.categoryLabel}`}
                   fill
                   preload={true}
+                  fallbackLabel={product.name}
                   sizes="(max-width: 1024px) 100vw, 700px"
                   className="object-cover object-center"
                 />
@@ -906,10 +907,11 @@ export function ProductDetailView({ product }: ProductDetailViewProps) {
           <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
             <div className="lg:col-span-5">
               <div className="relative mx-auto aspect-square max-w-[420px] w-full">
-                <Image
+                <ResilientImage
                   src={product.overviewImage}
                   alt={`${product.name} studio cutout`}
                   fill
+                  fallbackLabel={product.name}
                   sizes="(max-width: 1024px) 90vw, 420px"
                   className="object-contain drop-shadow-[0_18px_28px_rgba(0,0,0,0.35)]"
                 />
@@ -965,10 +967,11 @@ export function ProductDetailView({ product }: ProductDetailViewProps) {
                   className="group flex flex-col overflow-hidden rounded-[15px] border border-slate-100 bg-[#f9fbfd] shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md"
                 >
                   <div className="relative aspect-[16/10] w-full overflow-hidden bg-white">
-                    <Image
+                    <ResilientImage
                       src={rel.heroImage}
                       alt={rel.name}
                       fill
+                      fallbackLabel={rel.name}
                       sizes="(max-width: 768px) 100vw, 380px"
                       className="object-cover transition-transform duration-500 group-hover:scale-105"
                     />

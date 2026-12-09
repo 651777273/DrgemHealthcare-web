@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
+import { ResilientImage } from "@/components/ui/ResilientImage";
 import { ChevronLeftIcon, ChevronRightIcon } from "@/components/ui/Icons";
 import type { HistoryTimelineSlide } from "@/lib/data/company";
 
@@ -175,10 +175,11 @@ export function AboutVideoPlayer({
           aria-label={`Play ${youtubeTitle}`}
           className="group relative block h-full w-full cursor-pointer text-left focus-visible:outline-2 focus-visible:outline-[#00A0BC]"
         >
-          <Image
+          <ResilientImage
             src={thumbnailImage}
             alt={thumbnailAlt}
             fill
+            fallbackLabel={youtubeTitle}
             sizes="(max-width: 1024px) 100vw, 960px"
             className="object-cover transition-transform duration-500 group-hover:scale-105"
           />

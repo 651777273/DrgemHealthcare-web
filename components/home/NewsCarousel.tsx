@@ -1,8 +1,8 @@
 "use client";
 
 import { useState, useEffect, useCallback, useRef } from "react";
-import Image from "next/image";
 import Link from "next/link";
+import { ResilientImage } from "@/components/ui/ResilientImage";
 import {
   ChevronLeftIcon,
   ChevronRightIcon,
@@ -132,7 +132,11 @@ export default function NewsCarousel({ posts }: NewsCarouselProps) {
                 transform: `translateX(-${translatePercent}%)`,
               }}
             >
-              {posts.map((post) => (
+              {posts.map((post, idx) => {
+                const shouldMountMedia =
+                  idx >= Math.max(0, clampedIndex - 1) &&
+                  idx <= clampedIndex + visibleCount;
+                return (
                 <article
                   key={post.id}
                   className="w-full sm:w-1/2 lg:w-1/3 shrink-0 px-[15px]"
@@ -142,13 +146,16 @@ export default function NewsCarousel({ posts }: NewsCarouselProps) {
                       href={`/${post.slug}`}
                       className="group relative block aspect-square w-full overflow-hidden bg-slate-100"
                     >
-                      <Image
-                        src={post.image}
-                        alt={post.alt}
-                        fill
-                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                        className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
-                      />
+                      {shouldMountMedia ? (
+                        <ResilientImage
+                          src={post.image}
+                          alt={post.alt}
+                          fill
+                          fallbackLabel={post.title}
+                          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                          className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                        />
+                      ) : null}
                     </Link>
 
                     <div className="flex flex-1 flex-col p-6">
@@ -181,7 +188,8 @@ export default function NewsCarousel({ posts }: NewsCarouselProps) {
                     </div>
                   </div>
                 </article>
-              ))}
+                );
+              })}
             </div>
           </div>
 

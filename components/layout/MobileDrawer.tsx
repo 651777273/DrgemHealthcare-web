@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
+import { ResilientImage } from "@/components/ui/ResilientImage";
 import {
   HEADER_CTA,
   HEADER_LOGO,
@@ -76,11 +76,12 @@ export function MobileDrawer({
       <div className="relative z-10 ml-auto flex h-full w-full max-w-[340px] flex-col bg-[#2D376E] text-white shadow-2xl">
         <div className="flex h-[56px] shrink-0 items-center justify-between border-b border-white/15 px-5">
           <Link href={HEADER_LOGO.href} onClick={onClose} className="flex items-center">
-            <Image
+            <ResilientImage
               src={HEADER_LOGO.src}
               alt={HEADER_LOGO.alt}
               width={132}
               height={30}
+              fallbackMode="logo"
               className="h-[24px] w-auto object-contain"
             />
           </Link>

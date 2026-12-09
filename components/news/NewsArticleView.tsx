@@ -1,5 +1,5 @@
-import Image from "next/image";
 import Link from "next/link";
+import { ResilientImage } from "@/components/ui/ResilientImage";
 import {
   CalendarIcon,
   ChevronLeftIcon,
@@ -66,12 +66,13 @@ export function NewsArticleView({
 
         {/* Featured Image */}
         <div className="mt-9 overflow-hidden rounded-[15px] bg-slate-100 shadow-sm">
-          <Image
-            src={article.coverImage}
+          <ResilientImage
+            src={mediaUrl(article.coverImage)}
             alt={article.title}
             width={1024}
             height={712}
             preload={true}
+            fallbackLabel={article.title}
             className="h-auto w-full object-cover"
           />
         </div>
@@ -110,7 +111,7 @@ export function NewsArticleView({
               {section.image ? (
                 <div className="pt-2">
                   <div className="overflow-hidden rounded-[15px] bg-slate-100 shadow-xs">
-                    <Image
+                    <ResilientImage
                       src={section.image}
                       alt={section.heading ?? article.title}
                       width={1024}
@@ -136,7 +137,7 @@ export function NewsArticleView({
                   </h3>
                   <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
                     <figure className="overflow-hidden rounded-[12px] bg-[#10162b]">
-                      <Image
+                      <ResilientImage
                         src={pair.withImage}
                         alt={`${pair.title} - ${pair.withLabel}`}
                         width={760}
@@ -148,7 +149,7 @@ export function NewsArticleView({
                       </figcaption>
                     </figure>
                     <figure className="overflow-hidden rounded-[12px] bg-[#10162b]">
-                      <Image
+                      <ResilientImage
                         src={pair.withoutImage}
                         alt={`${pair.title} - ${pair.withoutLabel}`}
                         width={760}
@@ -284,7 +285,7 @@ export function NewsArticleView({
                     key={imgSrc}
                     className="overflow-hidden rounded-[12px] bg-slate-100 shadow-xs"
                   >
-                    <Image
+                    <ResilientImage
                       src={imgSrc}
                       alt={`${article.title} gallery image ${gIdx + 1}`}
                       width={800}
@@ -342,10 +343,11 @@ export function NewsArticleView({
                     className="group block p-5 pb-0"
                   >
                     <div className="relative aspect-square w-full overflow-hidden rounded-[12px] bg-slate-100">
-                      <Image
+                      <ResilientImage
                         src={related.thumbnail}
                         alt={related.title}
                         fill
+                        fallbackLabel={related.title}
                         sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                         className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
                       />

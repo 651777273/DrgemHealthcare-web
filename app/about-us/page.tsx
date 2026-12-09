@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
+import { ResilientImage } from "@/components/ui/ResilientImage";
 import { PageHeroBanner } from "@/components/company/PageHeroBanner";
 import {
   AboutVideoPlayer,
@@ -25,11 +25,12 @@ export default function AboutUsPage() {
 
       {/* Fullscreen-style X-ray specialist showcase */}
       <section className="relative flex min-h-[540px] md:min-h-[620px] w-full items-center overflow-hidden bg-[#1D274D]">
-        <Image
+        <ResilientImage
           src={ABOUT_US_DATA.overview.backgroundImage}
           alt="DRGEM ceiling-suspended diagnostic X-ray system in hospital room"
           fill
           sizes="100vw"
+          fallbackMode="banner"
           className="object-cover object-center"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-[#111936]/90 via-[#1b2752]/70 to-[#1b2752]/25" />
@@ -67,7 +68,7 @@ export default function AboutUsPage() {
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
           <div className="lg:col-span-6">
             <div className="overflow-hidden rounded-[15px] shadow-md bg-[#EFF1F6]">
-              <Image
+              <ResilientImage
                 src={ABOUT_US_DATA.satisfaction.image}
                 alt={ABOUT_US_DATA.satisfaction.imageAlt}
                 width={760}

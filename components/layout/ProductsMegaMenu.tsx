@@ -1,7 +1,7 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
+import { ResilientImage } from "@/components/ui/ResilientImage";
 import { MEGA_MENU_CARDS } from "@/lib/data/navigation";
 import type { MegaMenuCard } from "@/lib/types";
 import { ChevronRightIcon } from "@/components/ui/Icons";
@@ -27,7 +27,7 @@ function TallMegaCard({
       className="group flex flex-col overflow-hidden rounded-[15px] shadow-sm hover:shadow-lg transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00A0BC]"
     >
       <div className="relative h-[390px] w-full overflow-hidden rounded-t-[15px] bg-[#1e2652]">
-        <Image
+        <ResilientImage
           src={card.image}
           alt={card.title}
           fill
@@ -62,7 +62,7 @@ function StackedMegaCard({
       className="group flex h-[95px] w-full overflow-hidden rounded-[15px] bg-[#D9F1F5] shadow-sm hover:shadow-md transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00A0BC]"
     >
       <div className="relative h-full w-[98px] shrink-0 overflow-hidden bg-[#1e2652]">
-        <Image
+        <ResilientImage
           src={card.image}
           alt={card.title}
           fill

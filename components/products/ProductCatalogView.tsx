@@ -1,5 +1,5 @@
-import Image from "next/image";
 import Link from "next/link";
+import { ResilientImage } from "@/components/ui/ResilientImage";
 import type { CatalogPageData } from "@/lib/data/products";
 
 interface ProductCatalogViewProps {
@@ -36,11 +36,12 @@ export function ProductCatalogView({ data }: ProductCatalogViewProps) {
 
             <div className="lg:col-span-7">
               <div className="relative aspect-[16/9] w-full overflow-hidden rounded-[15px] bg-[#e9eff8] shadow-lg">
-                <Image
+                <ResilientImage
                   src={data.heroImage}
                   alt={data.heroTitle}
                   fill
                   preload={true}
+                  fallbackLabel={data.heroTitle}
                   sizes="(max-width: 1024px) 100vw, 700px"
                   className="object-cover object-center"
                 />
@@ -125,10 +126,11 @@ export function ProductCatalogView({ data }: ProductCatalogViewProps) {
                     className="group flex flex-col rounded-[15px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00A0BC]"
                   >
                     <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[15px] border border-slate-100 bg-[#f6f8fc] shadow-sm transition-all duration-300 group-hover:-translate-y-1.5 group-hover:shadow-lg">
-                      <Image
+                      <ResilientImage
                         src={card.image}
                         alt={card.name}
                         fill
+                        fallbackLabel={card.name}
                         sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                         className="object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105"
                       />

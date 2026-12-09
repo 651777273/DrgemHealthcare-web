@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import { ResilientImage } from "@/components/ui/ResilientImage";
 import { PageHeroBanner } from "@/components/company/PageHeroBanner";
 import {
   DownloadIcon,
@@ -67,11 +67,12 @@ export default function TechnicalSupportPage() {
                     download={tool.isDownload ? "DRGEM_SUPPORT.zip" : undefined}
                     className="relative flex aspect-[16/10] w-full items-center justify-center overflow-hidden bg-[#EBF7FA] p-6"
                   >
-                    <Image
+                    <ResilientImage
                       src={tool.image}
                       alt={tool.title}
                       width={360}
                       height={220}
+                      fallbackLabel={tool.title}
                       className="h-full w-auto max-w-full object-contain transition-transform duration-300 group-hover:scale-105"
                     />
                   </a>

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
+import { ResilientImage } from "@/components/ui/ResilientImage";
 import { JADE_HOTSPOTS, type JadeHotspotItem } from "@/lib/data/products";
 
 export function JadeHotspots() {
@@ -16,11 +16,11 @@ export function JadeHotspots() {
         <div className="lg:col-span-7">
           <div className="relative mx-auto aspect-[4/3] w-full max-w-[660px] overflow-hidden rounded-[18px] bg-white/95 p-4 shadow-2xl">
             <div className="relative h-full w-full">
-              <Image
+              <ResilientImage
                 src="/wp-content/uploads/2025/04/Point_JADE.png"
                 alt="JADE Portable and Mobile X-ray Interactive System Diagram"
                 fill
-                referrerPolicy="no-referrer"
+                fallbackLabel="JADE System Diagram"
                 sizes="(max-width: 1024px) 100vw, 660px"
                 className="object-contain"
               />

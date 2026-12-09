@@ -1,5 +1,5 @@
-import Image from "next/image";
 import Link from "next/link";
+import { ResilientImage } from "@/components/ui/ResilientImage";
 import { FOOTER_CTA_CONFIG } from "@/lib/data/navigation";
 
 export function FooterCta() {
@@ -8,12 +8,12 @@ export function FooterCta() {
       aria-labelledby="footer-cta-heading"
       className="relative flex min-h-[340px] md:min-h-[398px] w-full items-center overflow-hidden bg-[#EBF7FA]"
     >
-      <Image
+      <ResilientImage
         src={FOOTER_CTA_CONFIG.backgroundImage}
         alt=""
         fill
         sizes="100vw"
-        referrerPolicy="no-referrer"
+        fallbackMode="banner"
         className="object-cover object-center"
       />
 

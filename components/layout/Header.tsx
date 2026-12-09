@@ -1,8 +1,8 @@
 "use client";
 
 import { Suspense, useCallback, useEffect, useRef, useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
+import { ResilientImage } from "@/components/ui/ResilientImage";
 import { usePathname } from "next/navigation";
 import {
   HEADER_CTA,
@@ -236,12 +236,13 @@ export function Header() {
             onClick={closeAllMenus}
             className="flex items-center shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00A0BC] rounded"
           >
-            <Image
+            <ResilientImage
               src={HEADER_LOGO.src}
               alt={HEADER_LOGO.alt}
               width={160}
               height={36}
               preload={true}
+              fallbackMode="logo"
               className="h-[24px] md:h-[34px] w-auto object-contain"
             />
           </Link>

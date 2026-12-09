@@ -1,9 +1,9 @@
 "use client";
 
 import { useState, useEffect, useCallback, useRef } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { ChevronLeftIcon, ChevronRightIcon } from "@/components/ui/Icons";
+import { ResilientImage } from "@/components/ui/ResilientImage";
 import type { HeroSlide } from "@/lib/data/home";
 
 interface HeroCarouselProps {
@@ -104,6 +104,13 @@ export default function HeroCarousel({ slides }: HeroCarouselProps) {
       {slides.map((slide, index) => {
         const isActive = index === activeIndex;
         const isFirst = index === 0;
+        const nextIndex = (activeIndex + 1) % slideCount;
+        const prevIndex = (activeIndex - 1 + slideCount) % slideCount;
+        const shouldMountMedia =
+          isActive ||
+          index === fadingIndex ||
+          index === nextIndex ||
+          index === prevIndex;
 
         return (
           <div
@@ -123,28 +130,34 @@ export default function HeroCarousel({ slides }: HeroCarouselProps) {
                   : "scale-100"
               }`}
             >
-              <div className="hidden md:block absolute inset-0">
-                <Image
-                  src={slide.desktopImage}
-                  alt={slide.alt}
-                  fill
-                  sizes="100vw"
-                  preload={isFirst}
-                  fetchPriority={isFirst ? "high" : undefined}
-                  className="object-cover object-center"
-                />
-              </div>
-              <div className="block md:hidden absolute inset-0">
-                <Image
-                  src={slide.mobileImage}
-                  alt={slide.alt}
-                  fill
-                  sizes="100vw"
-                  preload={isFirst}
-                  fetchPriority={isFirst ? "high" : undefined}
-                  className="object-cover object-center"
-                />
-              </div>
+              {shouldMountMedia ? (
+                <>
+                  <div className="hidden md:block absolute inset-0">
+                    <ResilientImage
+                      src={slide.desktopImage}
+                      alt={slide.alt}
+                      fill
+                      sizes="100vw"
+                      preload={isFirst}
+                      fetchPriority={isFirst ? "high" : undefined}
+                      fallbackMode="banner"
+                      className="object-cover object-center"
+                    />
+                  </div>
+                  <div className="block md:hidden absolute inset-0">
+                    <ResilientImage
+                      src={slide.mobileImage}
+                      alt={slide.alt}
+                      fill
+                      sizes="100vw"
+                      preload={isFirst}
+                      fetchPriority={isFirst ? "high" : undefined}
+                      fallbackMode="banner"
+                      className="object-cover object-center"
+                    />
+                  </div>
+                </>
+              ) : null}
             </div>
 
             {/* Dark multiply overlay + soft left gradient scrim for text legibility */}

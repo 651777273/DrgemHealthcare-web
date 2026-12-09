@@ -1,5 +1,5 @@
-import Image from "next/image";
 import Link from "next/link";
+import { ResilientImage } from "@/components/ui/ResilientImage";
 import { HOME_PRODUCTS, PRODUCTS_SECTION } from "@/lib/data/home";
 
 export default function ProductsGrid() {
@@ -29,10 +29,11 @@ export default function ProductsGrid() {
               className="group flex flex-col rounded-[15px] overflow-hidden shadow-sm transition-shadow duration-300 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00A0BC]"
             >
               <div className="relative aspect-[4/3] w-full overflow-hidden rounded-t-[15px] bg-[#eff1f6]">
-                <Image
+                <ResilientImage
                   src={product.image}
                   alt={product.alt}
                   fill
+                  fallbackLabel={product.title}
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                   className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
                 />

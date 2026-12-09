@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
+import { ResilientImage } from "@/components/ui/ResilientImage";
 import { PageHeroBanner } from "@/components/company/PageHeroBanner";
 import { OUR_COMMITMENT_DATA } from "@/lib/data/company";
 
@@ -25,7 +25,7 @@ export default function OurCommitmentPage() {
           <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
             <div className="lg:col-span-6">
               <div className="overflow-hidden rounded-[15px] shadow-md bg-white">
-                <Image
+                <ResilientImage
                   src={OUR_COMMITMENT_DATA.mission.image}
                   alt={OUR_COMMITMENT_DATA.mission.imageAlt}
                   width={760}
@@ -65,7 +65,7 @@ export default function OurCommitmentPage() {
           </div>
           <div className="order-1 lg:order-2 lg:col-span-6">
             <div className="overflow-hidden rounded-[15px] shadow-md bg-[#EFF1F6]">
-              <Image
+              <ResilientImage
                 src={OUR_COMMITMENT_DATA.vision.image}
                 alt={OUR_COMMITMENT_DATA.vision.imageAlt}
                 width={760}
@@ -93,10 +93,11 @@ export default function OurCommitmentPage() {
                 className="flex flex-col overflow-hidden rounded-[15px] bg-white shadow-sm transition-shadow duration-200 hover:shadow-md"
               >
                 <div className="relative aspect-[16/10] w-full overflow-hidden border-t-4 border-[#00A0BC] bg-slate-100">
-                  <Image
+                  <ResilientImage
                     src={value.image}
                     alt={value.alt}
                     fill
+                    fallbackLabel={value.title}
                     sizes="(max-width: 768px) 100vw, 33vw"
                     className="object-cover"
                   />

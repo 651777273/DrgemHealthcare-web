@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { ResilientImage } from "@/components/ui/ResilientImage";
 import { WHY_CHOOSE_ITEMS, WHY_CHOOSE_SECTION } from "@/lib/data/home";
 
 export default function WhyChooseSection() {
@@ -19,10 +19,11 @@ export default function WhyChooseSection() {
           {WHY_CHOOSE_ITEMS.map((item) => (
             <div key={item.id} className="flex flex-col">
               <div className="relative aspect-[4/3] w-full overflow-hidden rounded-t-[15px] border-t-[4px] border-[#00A0BC] bg-[#eff1f6]">
-                <Image
+                <ResilientImage
                   src={item.image}
                   alt={item.alt}
                   fill
+                  fallbackLabel={item.title}
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                   className="object-cover"
                 />

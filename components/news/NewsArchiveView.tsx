@@ -1,8 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
+import { ResilientImage } from "@/components/ui/ResilientImage";
 import {
   ChevronLeftIcon,
   ChevronRightIcon,
@@ -74,12 +74,13 @@ export function NewsArchiveView({
     <div className="bg-[#EFF1F6]">
       {/* Dark overlay photo banner matching DRGEM News header */}
       <section className="relative flex min-h-[260px] md:min-h-[340px] w-full items-center overflow-hidden bg-[#1D274D]">
-        <Image
+        <ResilientImage
           src={NEWS_ARCHIVE_BANNER.backgroundImage}
           alt="DRGEM Newsroom and Global Updates"
           fill
           sizes="100vw"
           preload={true}
+          fallbackMode="banner"
           className="object-cover object-center"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-[#131b38]/85 via-[#222f5e]/75 to-[#131b38]/60" />
@@ -151,10 +152,11 @@ export function NewsArchiveView({
                 className="group block p-5 pb-0"
               >
                 <div className="relative aspect-square w-full overflow-hidden rounded-[12px] bg-slate-100">
-                  <Image
+                  <ResilientImage
                     src={article.thumbnail}
                     alt={article.title}
                     fill
+                    fallbackLabel={article.title}
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                     className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
                   />

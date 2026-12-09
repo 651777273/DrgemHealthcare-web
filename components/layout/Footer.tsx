@@ -1,5 +1,5 @@
-import Image from "next/image";
 import Link from "next/link";
+import { ResilientImage } from "@/components/ui/ResilientImage";
 import { FOOTER_CONFIG, SOCIAL_LINKS } from "@/lib/data/navigation";
 import { SocialIcon } from "@/components/ui/Icons";
 
@@ -12,11 +12,12 @@ export function Footer() {
           <div className="md:col-span-4 flex flex-col justify-between">
             <div>
               <Link href="/" className="inline-block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00A0BC] rounded">
-                <Image
+                <ResilientImage
                   src={FOOTER_CONFIG.logoPath}
                   alt="DRGEM Corporation"
                   width={185}
                   height={44}
+                  fallbackMode="logo"
                   className="h-[38px] w-auto object-contain"
                 />
               </Link>
